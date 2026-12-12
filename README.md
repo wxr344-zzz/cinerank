@@ -2,15 +2,19 @@
 
 [![Tests](https://github.com/wxr344-zzz/cinerank/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/wxr344-zzz/cinerank/actions/workflows/checks.yml)
 
-[简体中文](README.zh-CN.md) · [Download offline demo](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank.html) · [Benchmark](results/benchmark.json) · [Repeated runs](results/seeds.json) · [Browser checks](results/browser.json)
+[简体中文](README.zh-CN.md) · [Download Pro demo](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank-Pro.html) · [Ranking report](docs/ranking.md) · [Benchmark](results/benchmark.json) · [Repeated runs](results/seeds.json) · [Browser checks](results/browser.json)
 
-CineRank studies few-shot recommendations for users unseen during training. A local, single-file web app combines an item-based model with inductive scoring over LightGCN item embeddings. Each selected film contributes a signed amount to each score. The interface is in Chinese and supports original English titles.
+**How much of a recommender can fit in a single HTML file?** CineRank retrieves candidates with LightGCN, reranks them with LambdaRank and explains how each favorite changes the result. Explore the ranking in your browser, then reproduce the separate MovieLens benchmark locally.
 
-## Try the offline sandbox
+## Try the Pro sandbox
 
-Open **demo/CineRank.html** from the source archive or use the download above. No Python, signup or internet connection is needed after download. The sandbox runs ItemCF over **48 fictional titles and 1,800 simulated profiles**. Use the three presets, click **为什么** for score contributions, then switch between **最匹配** (match), **更多样** (diversity) and **探冷门** (discovery).
+Download the Pro demo above or open **demo/CineRank-Pro.html** from the source archive. The Chinese-language interface runs offline without Python or signup. Switch between **召回** (retrieval), **精排** (reranking) and **融合** (fusion). Click **为什么** to remove each preference in turn and recompute the rank.
 
-![Preview of the fictional movie sandbox](demo/preview.png)
+![Pro sandbox showing how removing one favorite affects a recommendation](demo/pro-preview.png)
+
+Both downloadable examples use **48 fictional titles and 1,800 simulated profiles**. The Pro sandbox trains its own small LightGCN and LambdaRank models on simulated feedback, shortlisting 24 titles. The separate **真实实验** tab displays only aggregate MovieLens results. The [original sandbox](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank.html) demonstrates ItemCF, genre diversity and popularity adjustment.
+
+To recreate the Pro sandbox, install the ranking requirements below and run `python scripts/build_pro_demo.py`. No MovieLens download is needed. Run `node tests/pro_demo.cjs` with Playwright to check the demo.
 
 ## Two-stage retrieval and ranking
 
@@ -29,7 +33,7 @@ python -m cinerank.backtest
 python -m cinerank.build_pro
 ```
 
-Open **artifacts/CineRank-Pro.html**. To run the 899-user browser agreement checks, use **node tests/pro.cjs** with Playwright. No real catalog or trained weights are distributed.
+Open **artifacts/CineRank-Pro.html**. To run the 899-user browser agreement checks, use **node tests/pro.cjs** with Playwright. No real catalog or MovieLens-trained weights are distributed.
 
 [Ranking report](docs/ranking.md) · [Full metrics](results/ranking.json) · [Temporal backtests](results/backtest.json) · [Cross-runtime checks](results/pro-browser.json) · [Repeatability](results/repeat-rank.json)
 

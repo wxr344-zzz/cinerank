@@ -21,3 +21,6 @@ jobs:
       - run: node --check tests/demo.cjs
       - run: python scripts/build_demo.py
       - run: python -c "from pathlib import Path; assert 'SYNTHETIC DEMO' in Path('demo/CineRank.html').read_text(encoding='utf8')"
+      - run: node --check tests/pro_demo.cjs
+      - run: python scripts/build_pro_demo.py
+      - run: python -c "from pathlib import Path; assert 'SYNTHETIC DEMO' in Path('demo/CineRank-Pro.html').read_text(encoding='utf8')"

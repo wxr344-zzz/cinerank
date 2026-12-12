@@ -1,20 +1,22 @@
 # CineRank · 从五部喜欢的电影开始
 
-**冷启动电影推荐系统** · PyTorch / LightGCN / ItemCF / EASE / NumPy / 原生 JavaScript
+**冷启动电影推荐系统** · PyTorch / LightGCN / LambdaRank / ItemCF / EASE / NumPy / 原生 JavaScript
 
 [![Tests](https://github.com/wxr344-zzz/cinerank/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/wxr344-zzz/cinerank/actions/workflows/checks.yml)
 
-[English](README.md) · [下载离线演示](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank.html) · [中文项目报告](docs/report.md) · [实验原始指标](results/benchmark.json) · [三次训练](results/seeds.json) · [浏览器验证](results/browser.json)
+[English](README.md) · [下载 Pro 离线演示](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank-Pro.html) · [新版报告](docs/ranking.md) · [中文项目报告](docs/report.md) · [实验原始指标](results/benchmark.json) · [三次训练](results/seeds.json) · [浏览器验证](results/browser.json)
 
-一个新用户只选了 5 部喜欢的电影，怎样推荐接下来的 10 部？CineRank 把新用户表示为已选电影的组合，在浏览器里重新排序。用户可以逐部查看加减分，也可以让推荐更丰富或减少热门电影的优势。
-
-![相关性、类型多样性和片库覆盖率的实测差异](docs/compare.svg)
+**只选 5 部电影，系统如何推荐 10 部？** CineRank 先用图向量找出候选，再用排序树调整顺序。点开“为什么”，逐一移除偏好，观察推荐名次如何变化。
 
 ### 免安装演示
 
-双击源码包内的 demo/CineRank.html，也可以下载上方的离线演示。用 48 部虚构电影和 1,800 组模拟偏好体验 ItemCF、类型多样性重排和热度修正。“真实实验”展示独立的 MovieLens 汇总指标。演示无需登录或联网。
+下载上方的 Pro 演示，或双击源码包中的 **demo/CineRank-Pro.html**。切换“召回”“精排”和“融合”，对照三种排序。
 
-![虚构片库交互演示](demo/preview.png)
+![模拟放映室与逐项重算](demo/pro-preview.png)
+
+两份演示只使用 48 部虚构电影和 1,800 组模拟偏好。Pro 演示使用模拟反馈单独训练图模型和排序树，召回 24 个候选。“真实实验”页只显示独立 MovieLens 实验的汇总统计。[基础版演示](https://github.com/wxr344-zzz/cinerank/releases/latest/download/CineRank.html)保留了 ItemCF、多样性和热度修正功能。
+
+要重建模拟演示，安装下文的排序依赖后运行 `python scripts/build_pro_demo.py`，无需下载 MovieLens。安装 Playwright 后运行 `node tests/pro_demo.cjs` 即可测试。
 
 ## Pro · 从图向量召回到学习排序
 
@@ -84,4 +86,4 @@ node tests/browser.cjs
 
 参考 [LightGCN 作者仓库](https://github.com/kuandeng/LightGCN)、[RecBole](https://github.com/RUCAIBox/RecBole) 与 [EASE 论文](https://arxiv.org/abs/1905.03375)。本仓库自行实现训练和评估流程，未直接使用这些仓库的预训练权重。
 
-数据来自 [GroupLens MovieLens 1M](https://grouplens.org/datasets/movielens/1m/)。请引用 F. Maxwell Harper and Joseph A. Konstan, *The MovieLens Datasets: History and Context*, ACM TiiS, 2015, [DOI](https://doi.org/10.1145/2827872)。依数据条款，仅供研究，未经单独授权不得转发数据，商业使用须事先获得许可。公开版不含 MovieLens 原始数据、真实片库、训练权重、用户级测试用例或真实片库页面。原创代码采用 [MIT 许可](LICENSE)，数据使用遵循上方独立条款。项目与 GroupLens 无隶属或背书关系。
+数据来自 [GroupLens MovieLens 1M](https://grouplens.org/datasets/movielens/1m/)。请引用 F. Maxwell Harper and Joseph A. Konstan, *The MovieLens Datasets: History and Context*, ACM TiiS, 2015, [DOI](https://doi.org/10.1145/2827872)。依数据条款，仅供研究，未经单独授权不得转发数据，商业使用须事先获得许可。公开版不含 MovieLens 原始数据、真实片库、基于 MovieLens 的训练权重、用户级测试用例或真实片库页面。原创代码采用 [MIT 许可](LICENSE)，数据使用遵循上方独立条款。项目与 GroupLens 无隶属或背书关系。

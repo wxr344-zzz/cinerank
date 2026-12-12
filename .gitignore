@@ -24,3 +24,6 @@ node_modules/
 *.ckpt
 *.dat
 *.csv
+
+!demo/CineRank-Pro.html
+!demo/pro-preview.png

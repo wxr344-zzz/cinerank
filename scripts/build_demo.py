@@ -22,7 +22,7 @@ GROUPS = (
 )
 
 
-def payload():
+def simulate():
     rng = np.random.default_rng(73)
     films, vectors = [], []
     for k, (primary, secondary, titles) in enumerate(GROUPS):
@@ -38,6 +38,11 @@ def payload():
     popularity = rng.uniform(.45, 1.6, len(films))
     prob = np.clip((.045 + .85*affinity)*popularity, .01, .95)
     likes = (rng.random(prob.shape) < prob).astype(np.float32)
+    return films, likes
+
+
+def payload():
+    films, likes = simulate()
     counts = likes.sum(0)
     for film, count in zip(films, counts):
         film.append(int(count))
@@ -51,7 +56,7 @@ def payload():
     return result
 
 
-def build():
+def sandbox_app():
     app = read("web/app.js")
     # Use only invented titles and demo IDs in the single-file release.
     overrides = {
@@ -67,6 +72,11 @@ def build():
            .replace("按训练集高分人数排序", "按模拟喜欢人数排序")
            .replace("02 / OFFLINE BENCHMARK", "02 / MOVIELENS 1M · 独立实验")
            .replace("页面展示的是量化后的排序，零偏好回退热门榜。", "下表来自真实数据的独立实验。放映室使用模拟数据和 ItemCF，未加载实验模型。"))
+    return app
+
+
+def build():
+    app = sandbox_app()
     page = (read("web/index.html").replace("/*STYLE*/", read("web/style.css"))
             .replace("/*APP*/",app).replace("/*DATA*/",inline(payload()))
             .replace("01 &nbsp; / &nbsp; MOVIELENS 1M", "01 &nbsp; / &nbsp; SYNTHETIC DEMO")
