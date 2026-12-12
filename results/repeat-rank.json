@@ -1,0 +1,9 @@
+{
+  "max_graph_drift": 6.556510925292969e-07,
+  "original_code_changes": 1,
+  "binary_code_changes": 0,
+  "index_equal": true,
+  "same_trees": true,
+  "same_predictions": true,
+  "same_metrics": true
+}

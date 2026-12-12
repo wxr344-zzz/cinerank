@@ -1,0 +1,17 @@
+nav sup{font-size:10px;letter-spacing:1px;padding:2px 6px;background:#ef6039;border-radius:5px;color:white}
+.flow{display:flex;align-items:center;justify-content:space-around;padding:16px 12px;color:#5b877e;font-size:18px;background:#eef7f3;border-radius:12px;margin:12px 0}
+.flow div{font-size:12px;display:flex;align-items:center;gap:7px;color:#357168}
+.flow b{font:700 18px "Segoe UI",sans-serif;color:#184d48}
+.movement{color:#157760;background:#f0f7f2;font-weight:bold;border-radius:6px;padding:3px 8px}
+.movement.down{color:#9e4826;background:#fff0e9}
+.detail h4{font-size:15px;margin:16px 0 3px}
+.detail p{line-height:1.8;color:#617172;margin:4px 0 10px}
+.effect{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #dde6df;padding:7px 0}
+.effect span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.effect b{flex-shrink:0;color:#14665f}
+@media(max-width:680px){.flow div{flex-direction:column;gap:0}.flow b{font-size:16px}.movement{padding:1px 5px;font-size:11px}.film .actions{gap:3px}.film .actions button{height:26px}nav sup{display:none}.hero h1{font-size:23px}}
+
+
+.actions button[data-why]{width:auto;height:30px;white-space:nowrap;border-radius:8px;padding:0 11px;font-size:13px;color:var(--green);background:#edf6f2}
+.actions button[data-why]:hover{color:var(--hot)}
+@media(max-width:780px){.actions button[data-why]{font-size:12px;height:26px;padding:0 6px}}

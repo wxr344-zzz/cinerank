@@ -4,7 +4,7 @@ const safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAl
 const cn={1:"玩具总动员",32:"十二猴子",34:"小猪宝贝",50:"非常嫌疑犯",110:"勇敢的心",111:"出租车司机",150:"阿波罗13号",260:"星球大战：新希望",296:"低俗小说",318:"肖申克的救赎",356:"阿甘正传",457:"亡命天涯",480:"侏罗纪公园",527:"辛德勒的名单",541:"银翼杀手",589:"终结者2：审判日",590:"与狼共舞",593:"沉默的羔羊",608:"冰血暴",750:"奇爱博士",780:"独立日",858:"教父",904:"后窗",908:"西北偏北",912:"卡萨布兰卡",919:"绿野仙踪",923:"公民凯恩",924:"2001太空漫游",1036:"虎胆龙威",1089:"落水狗",1097:"E.T. 外星人",1193:"飞越疯人院",1196:"星球大战：帝国反击战",1197:"公主新娘",1198:"夺宝奇兵",1200:"异形2",1208:"现代启示录",1210:"星球大战：绝地归来",1213:"好家伙",1214:"异形",1219:"惊魂记",1221:"教父2",1222:"全金属外壳",1225:"莫扎特传",1230:"安妮·霍尔",1240:"终结者",1247:"毕业生",1252:"唐人街",1259:"伴我同行",1265:"土拨鼠之日",1270:"回到未来",1291:"夺宝奇兵3",1307:"当哈利遇到莎莉",1358:"弹簧刀",1387:"大白鲨",1580:"黑衣人",1617:"洛城机密",1704:"心灵捕手",1961:"雨人",2028:"拯救大兵瑞恩",2355:"虫虫危机",2396:"莎翁情史",2571:"黑客帝国",2628:"星球大战前传：幽灵的威胁",2716:"捉鬼敢死队",2762:"第六感",2858:"美国丽人",2916:"全面回忆",2959:"搏击俱乐部",2997:"成为约翰·马尔科维奇",3114:"玩具总动员2",3147:"绿里奇迹",3578:"角斗士"};
 const genre={Action:"动作",Adventure:"冒险",Animation:"动画","Children's":"家庭",Comedy:"喜剧",Crime:"犯罪",Documentary:"纪录片",Drama:"剧情",Fantasy:"奇幻","Film-Noir":"黑色电影",Horror:"恐怖",Musical:"歌舞",Mystery:"悬疑",Romance:"爱情","Sci-Fi":"科幻",Thriller:"惊悚",War:"战争",Western:"西部"};
 const decode=(s,type)=>new type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
-const W=decode(db.codes,Int8Array), scale=decode(db.scale,Float32Array), bias=decode(db.bias,Float32Array);
+const W=db.trees?null:decode(db.codes,Int8Array), scale=db.trees?null:decode(db.scale,Float32Array), bias=db.trees?null:decode(db.bias,Float32Array);
 const movies=db.films.map(([id,title,tags,n],i)=>({id,i,title,tags,n,name:cn[id]||title.replace(/ \(\d{4}\)$/,""),sub:cn[id]?title:"#"+id+" · "+title.slice(-6)}));
 const N=movies.length, byID=id=>movies.find(m=>m.id===id).i;
 const presets={"科幻冒险":[2571,260,541,1270,480],"悬疑犯罪":[50,593,1617,608,858],"温情喜剧":[1,356,1265,1307,34]};
@@ -19,7 +19,7 @@ function similarity(a,b){
  const hits=a.tags.filter(g=>b.tags.includes(g)).length;
  return hits/(a.tags.length+b.tags.length-hits);
 }
-const correction=decode(db.penalty,Float32Array);
+const correction=db.trees?null:decode(db.penalty,Float32Array);
 function recommend(seeds,blocked,mode){
  const mmr=mode===1;
  const skip=new Set([...blocked,...seeds]);
@@ -42,6 +42,7 @@ function recommend(seeds,blocked,mode){
 }
 function label(m){return '<div><strong title="'+safe(m.title)+'">'+safe(m.name)+'</strong><p>'+safe(m.sub)+'</p></div>';}
 function detail(m){
+ if(db.trees)return '';
  if(!profile.length)return '训练窗口内共有 '+m.n+' 位用户给过这部电影 4 星或 5 星。';
  const terms=profile.map(j=>[movies[j].name,W[j*N+m.i]*scale[j]]).sort((a,b)=>b[1]-a[1]);
  const max=Math.max(...terms.map(t=>Math.abs(t[1])),1e-8);
@@ -58,9 +59,9 @@ function render(){
  $('match').classList.toggle('on',!mode);
  $('context').textContent=(mode===2?'降低热门电影的排序优势':mode===1?'从前 100 部中平衡类型差异':profile.length?'按你的偏好实时排序':'按训练集高分人数排序')+' · '+(N-hidden.size-profile.length).toLocaleString('en-US')+' 部候选';
  $('restore').textContent=hidden.size?'撤销隐藏 ('+hidden.size+')':'';
- $('rank').innerHTML=recommend(profile,hidden,mode).map((m,r)=>'<div class="entry" data-id="'+m.id+'"><div class="film"><b>'+String(r+1).padStart(2,'0')+'</b>'+art(m.id)+
+ $('rank').innerHTML=(db.trees?proList():recommend(profile,hidden,mode)).map((m,r)=>'<div class="entry" data-id="'+m.id+'"><div class="film"><b>'+String(r+1).padStart(2,'0')+'</b>'+art(m.id)+
  '<div><strong title="'+safe(m.title)+'">'+safe(m.name)+'</strong><p>'+safe(m.sub)+'</p><small>'+m.tags.map(g=>genre[g]||g).join(' · ')+'</small></div>'+
- '<div class="actions"><button data-why="'+m.i+'" aria-expanded="false">为什么</button><button title="隐藏此片" aria-label="隐藏此片" data-hide="'+m.i+'">−</button></div></div><div class="detail" id="d'+m.i+'" hidden>'+detail(m)+'</div></div>').join('');
+ '<div class="actions">'+(db.trees?movement(m):'')+'<button data-why="'+m.i+'" aria-expanded="false">为什么</button><button title="隐藏此片" aria-label="隐藏此片" data-hide="'+m.i+'">−</button></div></div><div class="detail" id="d'+m.i+'" hidden>'+detail(m)+'</div></div>').join('');
  $('choices').innerHTML='';$('query').value='';
 }
 $('query').oninput=()=>{
@@ -77,7 +78,7 @@ document.addEventListener('click',e=>{
   const lab=el.id==='lab'; $('cinema').hidden=lab;$('bench').hidden=!lab;
   $('lab').classList.toggle('on',lab);$('home').classList.toggle('on',!lab);return;
  }
- if(d.why){let box=$('d'+d.why);box.hidden=!box.hidden;el.setAttribute("aria-expanded",String(!box.hidden));el.textContent=box.hidden?'为什么':'收起';return;}
+ if(d.why){let box=$('d'+d.why);box.hidden=!box.hidden;if(db.trees&&!box.hidden)box.innerHTML=proWhy(+d.why);el.setAttribute("aria-expanded",String(!box.hidden));el.textContent=box.hidden?'为什么':'收起';return;}
  if(d.preset){profile=presets[d.preset].map(byID);hidden.clear();}
  if(d.remove)profile=profile.filter(i=>i!==+d.remove);
  if(d.add){if(profile.length===5)profile.pop();profile.push(+d.add);hidden.delete(+d.add);}
@@ -85,7 +86,7 @@ document.addEventListener('click',e=>{
  if(el.id==='clear'){profile=[];hidden.clear();mode=0;}
  if(el.id==='restore')hidden.clear();
  if(['match','diverse','explore'].includes(el.id))mode=['match','diverse','explore'].indexOf(el.id);
- if(!profile.length&&mode===2)mode=0;
+ if(!profile.length&&(mode===2||db.trees))mode=0;
  render();
 });
 
@@ -99,4 +100,4 @@ function report(){
  (db.repeats.length?'<table><tr><th>随机种子</th><th>LightGCN</th><th>融合 INT8</th><th>差值</th></tr>'+db.repeats.map(r=>'<tr><td>'+r.seed+'</td><td>'+num(r.graph)+'</td><td>'+num(r.int8)+'</td><td>'+num(r.paired.mean)+'</td></tr>').join('')+'</table>':'')+'</div>';
  $('bench').innerHTML=intro+table+evidence+'<div><h2>部署与取舍</h2><p>预计算每一对电影的贡献，再按行量化。参数从 '+(s.compression.fp32/1e6).toFixed(2)+' MB 缩至 '+(s.compression.int8/1e6).toFixed(2)+' MB，前十名集合平均重合 '+pct(s.compression.overlap)+'。片库扩大时，矩阵存储随电影数量平方增长。</p><p>选择“更多样”会用 MMR 贪心重排。它让片单类型更丰富，同时可能降低排序相关性。“探冷门”按训练集热度修正打分，片库覆盖率从 '+pct(a.coverage)+' 增至 '+pct(s.metrics.Explore.coverage)+'，NDCG@10 变为 '+num(s.metrics.Explore.ndcg)+'。这是首轮实验后增加的探索性分析。</p><p>历史电影数据只能反映当时的评分习惯。较少后续好评的用户更难命中，离线结果无法推断真实点击率。</p></div>';
 }
-render();report();
+if(db.trees){proStart();render();proReport();}else{render();report();}

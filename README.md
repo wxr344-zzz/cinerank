@@ -12,7 +12,28 @@ Open **demo/CineRank.html** from the source archive or use the download above. N
 
 ![Preview of the fictional movie sandbox](demo/preview.png)
 
-## What changed on MovieLens 1M?
+## Two-stage retrieval and ranking
+
+![Graph retrieval and ranking results](docs/pro.svg)
+
+The Pro build replaces a quadratic item matrix with packed vectors. It scans 64-dimensional LightGCN embeddings, keeps 50 candidates and reranks them with 40 LambdaRank trees using 24 signals. Switch ranking modes and remove a preference to recompute its effect on the list. The downloadable sandbox above remains a standalone synthetic example.
+
+On the same 899 users, core parameter storage fell **95.54%**, from 11.59 MB to 0.52 MB. Recall@10 rose from 7.06% to 7.44% (+5.34% relative on unrounded values). The paired 95% bootstrap interval for the recall difference is +0.15 to +0.61 percentage points. NDCG@10 changed from 0.4013 to 0.4043 with a difference interval spanning zero. Two earlier retrained windows showed smaller recall gains with intervals spanning zero and slight NDCG declines. These offline findings do not establish online impact.
+
+After the base run below, build Pro locally using the following commands.
+
+```sh
+python -m pip install -r requirements-rank.txt
+python -m cinerank.ranking
+python -m cinerank.backtest
+python -m cinerank.build_pro
+```
+
+Open **artifacts/CineRank-Pro.html**. To run the 899-user browser agreement checks, use **node tests/pro.cjs** with Playwright. No real catalog or trained weights are distributed.
+
+[Ranking report](docs/ranking.md) · [Full metrics](results/ranking.json) · [Temporal backtests](results/backtest.json) · [Cross-runtime checks](results/pro-browser.json) · [Repeatability](results/repeat-rank.json)
+
+## Baseline experiments on MovieLens 1M
 
 The **真实实验** tab shows results from a separate MovieLens experiment. Only aggregate results are embedded. To run the trained recommender locally, follow the build steps below.
 

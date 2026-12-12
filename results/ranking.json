@@ -1,0 +1,395 @@
+{
+  "metrics": {
+    "previous": {
+      "ndcg": 0.40132069586572705,
+      "recall": 0.07064085742186386,
+      "hit": 0.8498331479421579,
+      "coverage": 0.05176470588235294,
+      "ild": 0.7490239301752093
+    },
+    "retrieval": {
+      "ndcg": 0.39597078775198463,
+      "recall": 0.06888856565702063,
+      "hit": 0.8476084538375973,
+      "coverage": 0.046764705882352944,
+      "ild": 0.7590413216330902
+    },
+    "lambdarank": {
+      "ndcg": 0.4030586008636358,
+      "recall": 0.07530867530902889,
+      "hit": 0.8798665183537263,
+      "coverage": 0.05558823529411765,
+      "ild": 0.7368218949920842
+    },
+    "deployed": {
+      "ndcg": 0.40428177325265857,
+      "recall": 0.07441206141097739,
+      "hit": 0.8743047830923248,
+      "coverage": 0.054411764705882354,
+      "ild": 0.7390517094243457
+    }
+  },
+  "paired": {
+    "previous": {
+      "mean": 0.0029610773869315197,
+      "ci": [
+        -0.0027527846260947146,
+        0.008640312464485512
+      ],
+      "wins": 394,
+      "losses": 362
+    },
+    "retrieval": {
+      "mean": 0.008310985500673954,
+      "ci": [
+        0.002742919826421194,
+        0.013677792537424736
+      ],
+      "wins": 412,
+      "losses": 341
+    },
+    "recall": {
+      "mean": 0.003771203989113533,
+      "ci": [
+        0.0015396240337237608,
+        0.006079388722946207
+      ],
+      "wins": 240,
+      "losses": 208
+    },
+    "hit": {
+      "mean": 0.024471635150166853,
+      "ci": [
+        0.008898776418242492,
+        0.04004449388209121
+      ],
+      "wins": 37,
+      "losses": 15
+    }
+  },
+  "candidate_curve": [
+    {
+      "k": 10,
+      "target_recall": 0.06888856565702063,
+      "any_hit": 0.8476084538375973
+    },
+    {
+      "k": 20,
+      "target_recall": 0.11950433158540436,
+      "any_hit": 0.9254727474972191
+    },
+    {
+      "k": 50,
+      "target_recall": 0.22957210174223,
+      "any_hit": 0.978865406006674
+    },
+    {
+      "k": 100,
+      "target_recall": 0.346460159294898,
+      "any_hit": 0.9911012235817576
+    },
+    {
+      "k": 200,
+      "target_recall": 0.5005704898140578,
+      "any_hit": 0.996662958843159
+    }
+  ],
+  "config": {
+    "iterations": 40,
+    "width": 50,
+    "strength": 0.75,
+    "ndcg": 0.3629720472098717
+  },
+  "validation": [
+    {
+      "iterations": 20,
+      "width": 50,
+      "strength": 0.5,
+      "ndcg": 0.3613759937952998
+    },
+    {
+      "iterations": 20,
+      "width": 50,
+      "strength": 0.75,
+      "ndcg": 0.35857916295757153
+    },
+    {
+      "iterations": 20,
+      "width": 50,
+      "strength": 1.0,
+      "ndcg": 0.35979793329365384
+    },
+    {
+      "iterations": 20,
+      "width": 100,
+      "strength": 0.5,
+      "ndcg": 0.3613759937952998
+    },
+    {
+      "iterations": 20,
+      "width": 100,
+      "strength": 0.75,
+      "ndcg": 0.35857916295757153
+    },
+    {
+      "iterations": 20,
+      "width": 100,
+      "strength": 1.0,
+      "ndcg": 0.35979793329365384
+    },
+    {
+      "iterations": 20,
+      "width": 200,
+      "strength": 0.5,
+      "ndcg": 0.3613759937952998
+    },
+    {
+      "iterations": 20,
+      "width": 200,
+      "strength": 0.75,
+      "ndcg": 0.35857916295757153
+    },
+    {
+      "iterations": 20,
+      "width": 200,
+      "strength": 1.0,
+      "ndcg": 0.35979793329365384
+    },
+    {
+      "iterations": 40,
+      "width": 50,
+      "strength": 0.5,
+      "ndcg": 0.3628023951641199
+    },
+    {
+      "iterations": 40,
+      "width": 50,
+      "strength": 0.75,
+      "ndcg": 0.3629720472098717
+    },
+    {
+      "iterations": 40,
+      "width": 50,
+      "strength": 1.0,
+      "ndcg": 0.35838012258202695
+    },
+    {
+      "iterations": 40,
+      "width": 100,
+      "strength": 0.5,
+      "ndcg": 0.3628023951641199
+    },
+    {
+      "iterations": 40,
+      "width": 100,
+      "strength": 0.75,
+      "ndcg": 0.3629720472098717
+    },
+    {
+      "iterations": 40,
+      "width": 100,
+      "strength": 1.0,
+      "ndcg": 0.35810939582373363
+    },
+    {
+      "iterations": 40,
+      "width": 200,
+      "strength": 0.5,
+      "ndcg": 0.3628023951641199
+    },
+    {
+      "iterations": 40,
+      "width": 200,
+      "strength": 0.75,
+      "ndcg": 0.3629720472098717
+    },
+    {
+      "iterations": 40,
+      "width": 200,
+      "strength": 1.0,
+      "ndcg": 0.35810939582373363
+    },
+    {
+      "iterations": 80,
+      "width": 50,
+      "strength": 0.5,
+      "ndcg": 0.35830343660069736
+    },
+    {
+      "iterations": 80,
+      "width": 50,
+      "strength": 0.75,
+      "ndcg": 0.35817703892363206
+    },
+    {
+      "iterations": 80,
+      "width": 50,
+      "strength": 1.0,
+      "ndcg": 0.3584986411643671
+    },
+    {
+      "iterations": 80,
+      "width": 100,
+      "strength": 0.5,
+      "ndcg": 0.3582493849878715
+    },
+    {
+      "iterations": 80,
+      "width": 100,
+      "strength": 0.75,
+      "ndcg": 0.35817037311115973
+    },
+    {
+      "iterations": 80,
+      "width": 100,
+      "strength": 1.0,
+      "ndcg": 0.3584874377794369
+    },
+    {
+      "iterations": 80,
+      "width": 200,
+      "strength": 0.5,
+      "ndcg": 0.3582493849878715
+    },
+    {
+      "iterations": 80,
+      "width": 200,
+      "strength": 0.75,
+      "ndcg": 0.35817037311115973
+    },
+    {
+      "iterations": 80,
+      "width": 200,
+      "strength": 1.0,
+      "ndcg": 0.3584874377794369
+    },
+    {
+      "iterations": 120,
+      "width": 50,
+      "strength": 0.5,
+      "ndcg": 0.35953722374867464
+    },
+    {
+      "iterations": 120,
+      "width": 50,
+      "strength": 0.75,
+      "ndcg": 0.36032461991042924
+    },
+    {
+      "iterations": 120,
+      "width": 50,
+      "strength": 1.0,
+      "ndcg": 0.3559214595205397
+    },
+    {
+      "iterations": 120,
+      "width": 100,
+      "strength": 0.5,
+      "ndcg": 0.3585141902649074
+    },
+    {
+      "iterations": 120,
+      "width": 100,
+      "strength": 0.75,
+      "ndcg": 0.36091514738317243
+    },
+    {
+      "iterations": 120,
+      "width": 100,
+      "strength": 1.0,
+      "ndcg": 0.35723721951974874
+    },
+    {
+      "iterations": 120,
+      "width": 200,
+      "strength": 0.5,
+      "ndcg": 0.3585141902649074
+    },
+    {
+      "iterations": 120,
+      "width": 200,
+      "strength": 0.75,
+      "ndcg": 0.36091514738317243
+    },
+    {
+      "iterations": 120,
+      "width": 200,
+      "strength": 1.0,
+      "ndcg": 0.35723721951974874
+    }
+  ],
+  "train": {
+    "total": 813,
+    "enough_seeds": 789,
+    "evaluated": 781,
+    "future": 52063,
+    "in_catalog": 52014
+  },
+  "dev": {
+    "total": 245,
+    "enough_seeds": 237,
+    "evaluated": 235,
+    "future": 16548,
+    "in_catalog": 16538
+  },
+  "test": {
+    "total": 900,
+    "enough_seeds": 900,
+    "evaluated": 899,
+    "future": 75771,
+    "in_catalog": 75689
+  },
+  "sizes": {
+    "graph": 217600,
+    "cf": 108800,
+    "tags": 61200,
+    "static": 108800,
+    "tree_bytes": 20777,
+    "previous_bytes": 11587200,
+    "compact_bytes": 517177
+  },
+  "preference_ablation": [
+    {
+      "likes": 1,
+      "previous": 0.308484720869742,
+      "deployed": 0.3199272365075513
+    },
+    {
+      "likes": 3,
+      "previous": 0.36902900752626516,
+      "deployed": 0.37661480328345304
+    },
+    {
+      "likes": 5,
+      "previous": 0.40132069586572705,
+      "deployed": 0.40428177325265857
+    }
+  ],
+  "gain": {
+    "graph_mean": 0.0027699618433481427,
+    "graph_max": 0.007532736328022656,
+    "graph_min": 0.005966883764637619,
+    "graph_cos": 0.006488421060845887,
+    "graph_cos_max": 0.017080868037776458,
+    "cf_mean": 0.001084919989046802,
+    "cf_max": 0.006788060456442257,
+    "cf_min": 0.0021684399056913985,
+    "likes": 0.04761349255337723,
+    "ratings": 0.017904733558256735,
+    "quality": 0.019523623627532,
+    "late_likes": 0.006599624875659301,
+    "recent_share": 0.029389816635582214,
+    "year": 0.016493370957719824,
+    "genre_count": 0.0,
+    "genre_mean": 0.01758459278092518,
+    "genre_max": 0.00034358441351731075,
+    "year_gap_mean": 0.002124789642297803,
+    "year_gap_min": 0.0017861773724043748,
+    "year_delta": 0.00496703294423867,
+    "seed_pop": 0.004020798928424691,
+    "pop_gap": 0.00356500785710438,
+    "candidate_rank": 0.7621579940010955,
+    "first_like_rate": 0.016045068466053494
+  },
+  "seconds": 6.25
+}

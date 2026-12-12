@@ -16,6 +16,25 @@
 
 ![虚构片库交互演示](demo/preview.png)
 
+## Pro · 从图向量召回到学习排序
+
+[两阶段项目报告](docs/ranking.md) · [主实验](results/ranking.json) · [时间回测](results/backtest.json) · [浏览器一致性](results/pro-browser.json)
+
+![两阶段推荐流程与实测指标](docs/pro.svg)
+
+双击本地生成的 **artifacts/CineRank-Pro.html**。在召回、精排和融合之间切换。点“为什么”，查看逐个移除偏好后名次怎样变化。旧版 CineRank.html 继续提供多样性和热度修正。
+
+**从源码复现 Pro**　先按下文基础流程生成基础模型，再执行以下命令。若只运行原版可跳过本节。
+
+```sh
+python -m pip install -r requirements-rank.txt
+python -m cinerank.ranking
+python -m cinerank.backtest
+python -m cinerank.build_pro
+```
+
+安装 Playwright 后运行 **node tests/pro.cjs** 可核对 899 组召回与最终前十。最终主实验的召回率相对提升 5.34%，NDCG 的差值区间包含零。两个早期窗口的召回率也略有提高，但单独的置信区间均包含零。
+
 ### 完成训练后使用真实片库
 
 在已构建的项目中双击 `artifacts/CineRank.html`。选择“科幻冒险”并点开“为什么”，再切换到“更多样”和“探冷门”。清空偏好可回到热门榜。默认推荐来自真实模型计算，所有选择都只存在当前页面内存。片库年代较早，支持英文片名、编号和部分中文别名。

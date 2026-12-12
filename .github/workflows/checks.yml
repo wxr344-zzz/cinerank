@@ -10,9 +10,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 lightgbm==4.6.0
       - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m unittest discover -s tests -v
+      - run: node --check web/pro.js
+      - run: node --check tests/pro.cjs
       - run: node --check web/app.js
       - run: node --check tests/browser.cjs
       - run: test -z "$(git ls-files data artifacts .venv cache)"
