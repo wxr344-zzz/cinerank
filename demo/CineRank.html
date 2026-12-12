@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CineRank · 模拟放映室</title><style>*{box-sizing:border-box}
+:root{--ink:#162c34;--soft:#607276;--paper:#faf9f5;--line:#e4e6df;--hot:#c24223;--green:#14665f}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,nav{width:min(1136px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+nav,nav strong,nav div,.line,#presets,.switch,.film,.pick,.why,.bar{display:flex;align-items:center}
+nav,.line{justify-content:space-between}
+nav{height:74px;position:relative}
+nav strong{font-size:24px;letter-spacing:-1px;gap:10px}
+nav i{display:grid;place-items:center;font-size:17px;font-style:normal;color:white;background:#ee5b34;border-radius:10px;width:34px;height:34px;transform:rotate(-7deg)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:hover,summary:hover{color:var(--hot)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3eac9c}
+nav div{position:absolute;left:50%;transform:translateX(-50%);gap:32px;height:100%}
+nav button{height:100%;color:var(--soft);border-bottom:3px solid transparent}
+nav .on{border-color:#ee5b34;color:var(--ink);font-weight:bold}
+nav small{color:var(--green);background:#edf6f1;border-radius:20px;padding:6px 13px;font-size:12px}
+.hero{background:#142d37;position:relative;overflow:hidden;color:white;margin:26px 0 24px;border-radius:20px}
+.hero div{padding:34px 4%;position:relative}
+.hero svg{position:absolute;right:0;top:0;height:100%}
+.hero span,.eyebrow{color:#ffb184;font:600 12px monospace;letter-spacing:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.6vw,44px);margin:6px 0;letter-spacing:1px}
+.hero p{color:#d0dcde;font-size:16px}
+.grid{display:grid;grid-template-columns:34% 1fr;gap:22px;align-items:start}
+aside,article,#bench>div{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+aside{position:sticky;top:14px}
+h2{font-size:20px}
+h2 small{font-size:14px;color:var(--hot);margin-left:4px}
+#clear,#restore{color:var(--soft);font-size:13px}
+#presets{gap:7px;margin:17px 0 14px;flex-wrap:wrap}
+#presets button{border:1px solid #dce1dc;border-radius:30px;padding:6px 13px;font-size:13px}
+#presets .on{color:var(--green);border-color:#93c6b8;background:#edfaf3}
+.search{position:relative;margin-bottom:10px}
+input{display:block;width:100%;padding:11px 14px;border:1px solid #dce1dc;background:#f8f9f6;border-radius:10px;font-size:14px}
+#choices:not(:empty){position:absolute;top:100%;box-shadow:0 12px 34px #102a3430;border:1px solid var(--line);background:#fff;width:100%;max-height:270px;overflow:auto;border-radius:10px;z-index:2;padding:8px;font-size:14px}
+#choices button{display:block;width:100%;text-align:left;padding:8px}
+#choices button:hover{background:var(--paper)}
+.pick,.film{gap:14px;padding:14px 0;border-bottom:1px solid #edf0eb}
+.pick{padding:10px 0;gap:12px}
+.pick>div,.film>div{flex:1;min-width:0}
+.pick>button,.actions button{width:30px;height:30px;border-radius:50%;font-size:20px;color:var(--soft);line-height:1;background:#f5f6f3}
+.pick>button:hover,.actions button:hover{background:#ffeee7;color:var(--hot)}
+small,.muted,.note,.film p,.pick p,.why,footer{color:var(--soft);font-size:13px}
+.pick strong,.pick p,.film p,.film strong,.why span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick svg,.film svg{width:34px;height:45px;flex-shrink:0;border-radius:5px}
+.film svg{width:55px;height:72px;border-radius:7px}
+.muted{margin-top:17px;line-height:1.85}
+.switch{background:#f1f3ef;border-radius:10px;padding:4px}
+.switch button{padding:5px 14px;color:var(--soft);font-size:13px;border-radius:7px}
+.switch .on{color:#fff;background:#1d4248}
+.note{padding:12px 0 15px;gap:8px;border-bottom:1px solid var(--line)}
+.film b{font:600 18px monospace;color:#859492}
+.entry:nth-child(-n+3) b{color:#d44a25}
+.film strong{font-size:17px}
+.film p{margin:2px 0}
+.film small{font-size:12px;color:var(--green)}
+.film .actions{display:flex;align-items:center;gap:12px;flex:none;font-size:13px}
+.actions button:first-child{border-radius:8px;width:auto;padding:0 11px;font-size:13px;color:var(--green);background:#edf6f2}
+.detail{background:#f7f8f4;padding:16px;border-radius:10px;font-size:13px}
+.why{margin-top:8px;gap:10px}
+.why span{width:33%}
+.why i,.bar i{height:7px;background:#2c897b;border-radius:12px;display:block}
+.why i.neg{background:#ee5b34}
+#bench{margin-top:26px}
+#bench>div{margin-bottom:16px;overflow:auto}
+#bench p{line-height:1.85;max-width:880px;margin:8px 0;color:var(--soft)}
+#bench h1{font-size:30px}
+#bench h2{margin-bottom:14px}
+.eyebrow{color:var(--hot)}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:12px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr.best{background:#e9f6ef;color:#135f51;font-weight:bold}
+.bar{gap:12px;justify-content:flex-end}
+.bar i{background:#79adab}
+.best i{background:#167b65}
+footer{text-align:center;padding:38px 0}
+[hidden]{display:none!important}
+@media(max-width:980px){.hero svg{right:-115px}.grid{grid-template-columns:36% 1fr;gap:12px}aside,article{padding:16px}.film{gap:9px}#presets button{padding:5px 8px}}
+@media(max-width:780px){nav{height:59px}nav small{display:none}nav div{position:static;transform:none;gap:14px}nav button{font-size:13px}nav strong{font-size:19px;gap:6px}nav i{width:26px;height:26px;font-size:13px}
+.hero{margin:15px 0}.hero div{padding:23px 18px}.hero svg{right:-108px;height:60%;top:0;opacity:.65}.hero p{font-size:13px}.hero span{font-size:10px}.hero h1{font-size:26px}
+.grid{display:block}aside{position:static;margin-bottom:16px}.pick{padding:6px 0}.pick svg{height:34px;width:26px}.pick p{display:none}.film b{font-size:13px}.film svg{height:52px;width:40px}.film strong{font-size:15px}.film .actions{gap:4px;flex-direction:column}.actions button:first-child{font-size:12px;padding:0 6px}.switch button{padding:5px 9px}h2{font-size:17px}.note{font-size:12px}.film p{font-size:12px}.bar i{display:none}#bench>div{padding:16px}.muted{font-size:12px}}
+@media(max-width:450px){.hero svg{right:-122px;height:52%}#presets{gap:5px}.film{gap:7px}.film small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+button:disabled{opacity:.4;cursor:default}@media(max-width:420px){.switch button{padding:5px 7px;font-size:12px}}
+</style>
+<header><nav><strong><i>▶</i> CineRank</strong><div><button id="home" class="on">模拟放映室</button><button id="lab">真实实验</button></div><small>● 本地离线运行</small></nav></header>
+<main>
+<section id="cinema">
+<div class="hero">
+<svg viewBox="0 0 580 200" aria-hidden="true">
+<defs><pattern id="holes" width="21" height="12" patternUnits="userSpaceOnUse"><rect x="5" y="2" width="11" height="7" rx="1" fill="#ffedb8"/></pattern><pattern id="film" width="112" height="86" patternUnits="userSpaceOnUse"><rect x="4" y="1" width="104" height="84" rx="4" fill="#203b43"/><circle cx="63" cy="41" r="32" fill="#ffbc5a"/><path d="M4 64L37 26L70 64L91 43L108 69V85H4Z" fill="#41978e"/><path d="M4 74L46 52L70 63L108 43V85H4Z" fill="#102331"/></pattern></defs>
+<g stroke="#b8dacf" fill="none" opacity=".45" transform="rotate(-19 309 103)"><ellipse cx="309" cy="103" rx="275" ry="83"/><ellipse cx="309" cy="103" rx="237" ry="64"/><ellipse cx="309" cy="103" rx="204" ry="43"/></g>
+<circle cx="291" cy="99" r="88" fill="#ff633c"/><circle cx="291" cy="99" r="62" stroke="#ffad71" fill="none"/>
+<g transform="translate(120 156) rotate(-19)"><rect y="-19" width="530" height="123" fill="#0b1820"/><rect y="-14" width="530" height="12" fill="url(#holes)"/><rect y="88" width="530" height="12" fill="url(#holes)"/><rect width="530" height="86" fill="url(#film)"/></g>
+<path fill="#ffedae" d="M119 43l5 17 17 5-17 5-5 17-5-17-17-5 17-5zm363 97 4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/><circle cx="78" cy="133" r="4" fill="#68cdbc"/></svg>
+<div><span>01 &nbsp; / &nbsp; SYNTHETIC DEMO</span><h1>今晚，看点什么？</h1><p>选出 5 部你喜欢的电影，生成一份属于你的片单。</p></div>
+</div>
+<div class="grid">
+<aside><div class="line"><h2>我的偏好 <small id="count"></small></h2><button id="clear">清空</button></div>
+<div id="presets"></div>
+<div class="search"><input id="query" autocomplete="off" placeholder="搜索虚构片名或影片编号" aria-label="搜索电影"><div id="choices"></div></div>
+<div id="shelf"></div>
+<p class="muted">可选 1–5 部电影，满 5 部时搜索添加会替换末项。未选择时显示热门榜。本页采用 48 部虚构影片和模拟偏好，用 ItemCF 实时排序。</p>
+</aside>
+<article><div class="line"><h2 id="headline"></h2><div class="switch"><button class="on" id="match">最匹配</button><button id="diverse">更多样</button><button id="explore">探冷门</button></div></div>
+<div class="line note"><span id="context" aria-live="polite"></span><button id="restore"></button></div>
+<div id="rank"></div></article>
+</div>
+</section>
+<section id="bench" hidden></section>
+<footer>CineRank &nbsp; / &nbsp; Synthetic sandbox · 模拟片库与真实实验相互独立。封面为程序生成的抽象图案。</footer>
+</main>
+<script>const db={"codes":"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","scale":"p9iLO21uhzs91qc7NEKRO47xhDtJl4s7uOFWOz3WpzvqJYA7NzSCO2Z+lTuwlzM7LttCOw3vdjsGVn47Zn6VO13POztDMGM704WPOw87SDspcHo7iX5yO8kMKTsHhFE7fsgqO1LrgDsu9407srEpO0/NMDsBf3w7UuuAO9x1eDsOOGw7FbGJO9UjhDtdp0Y7fhYkOxtXgzs0QpE788lXOwLZZjvEJYY7YW43O/YRdzvEJYY7h952O8o0SzvThY87","bias":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","penalty":"bGpyPTvc6j2e+Ck+6RErPprMFj1nMAw+WqrmvarFZT5dy6w85UoBPvfcEz75c+u9Je8BvoFTeD12Nn49hZEFPt9iR74LuRA8x2IHPlqq5r1sanI9AAiFPIT8XL5S+xi+KAp5vimcP7y7up49tHBBvmPbgL4Vpo09r4ZFPikwtr00J5G9Ow29PV/QlD17EL+8ujubvkuw+D1QxOU9DLoKvh+zU718rQA+FASIvgs1MbwQc0499vqYPFqq5r3NTj4+","films":[[8001,"星环来信 (2010)",["Sci-Fi","Mystery"],497],[8002,"磁暴航线 (2011)",["Sci-Fi","Adventure"],580],[8003,"红沙基地 (2012)",["Sci-Fi","Adventure"],669],[8004,"月背之海 (2013)",["Sci-Fi","Action"],671],[8005,"水星驿站 (2014)",["Sci-Fi","Adventure"],467],[8006,"极昼轨道 (2015)",["Sci-Fi","Adventure"],617],[8007,"第七座灯塔 (2016)",["Sci-Fi","Comedy"],308],[8008,"独行星图 (2017)",["Sci-Fi","Adventure"],787],[8009,"凌晨四点的证词 (2010)",["Mystery","Comedy"],447],[8010,"灰港疑云 (2011)",["Mystery","Crime"],599],[8011,"雨夜录音带 (2012)",["Mystery","Crime"],630],[8012,"档案零号 (2013)",["Mystery","Romance"],306],[8013,"玻璃巷 (2014)",["Mystery","Crime"],296],[8014,"消失的渡船 (2015)",["Mystery","Crime"],499],[8015,"无声房客 (2016)",["Mystery","Fantasy"],501],[8016,"蓝雾警报 (2017)",["Mystery","Crime"],606],[8017,"花店奇遇 (2010)",["Comedy","Fantasy"],245],[8018,"星期三野餐 (2011)",["Comedy","Drama"],432],[8019,"想念面包车 (2012)",["Comedy","Drama"],609],[8020,"合租日记 (2013)",["Comedy","Sci-Fi"],308],[8021,"外婆的车票 (2014)",["Comedy","Drama"],497],[8022,"汽水假日 (2015)",["Comedy","Drama"],441],[8023,"慢半拍乐团 (2016)",["Comedy","Action"],231],[8024,"纸箱公寓 (2017)",["Comedy","Drama"],278],[8025,"岛屿魔法师 (2010)",["Fantasy","Action"],214],[8026,"鲸鱼旅社 (2011)",["Fantasy","Animation"],408],[8027,"狐狸邮局 (2012)",["Fantasy","Animation"],523],[8028,"风的小镇 (2013)",["Fantasy","Mystery"],249],[8029,"云端画室 (2014)",["Fantasy","Animation"],209],[8030,"蜜糖山谷 (2015)",["Fantasy","Animation"],511],[8031,"森林钟匠 (2016)",["Fantasy","Romance"],721],[8032,"梦游信差 (2017)",["Fantasy","Animation"],329],[8033,"逆流追击 (2010)",["Action","Romance"],346],[8034,"落日空港 (2011)",["Action","Thriller"],545],[8035,"边界公路 (2012)",["Action","Thriller"],516],[8036,"没有终点的夜班 (2013)",["Action","Comedy"],395],[8037,"海岸急行 (2014)",["Action","Thriller"],181],[8038,"冻土哨所 (2015)",["Action","Thriller"],591],[8039,"末班列车 (2016)",["Action","Sci-Fi"],576],[8040,"烈焰隧道 (2017)",["Action","Thriller"],289],[8041,"南方的信 (2010)",["Romance","Sci-Fi"],365],[8042,"春日翻译家 (2011)",["Romance","Drama"],598],[8043,"夏末站台 (2012)",["Romance","Drama"],201],[8044,"两人书店 (2013)",["Romance","Fantasy"],409],[8045,"旧桥之约 (2014)",["Romance","Drama"],485],[8046,"七月柠檬 (2015)",["Romance","Drama"],444],[8047,"夜航咖啡馆 (2016)",["Romance","Mystery"],308],[8048,"雨中的明信片 (2017)",["Romance","Drama"],707]],"synthetic":true,"stats":{"ratings":1000209,"users":6040,"candidates":3400,"windows":[974687965,975220939],"events":[600124,140975,140742],"train":{"total":4082,"enough_seeds":4039,"evaluated":4013,"future":326687,"in_catalog":326687},"valid":{"total":1058,"enough_seeds":1036,"evaluated":1027,"future":74893,"in_catalog":74829},"test":{"total":900,"enough_seeds":900,"evaluated":899,"future":75771,"in_catalog":75689},"graph":{"epochs":50,"dim":64,"seed":42,"trace":[[1,0.6359432339668274],[10,0.23745287954807281],[20,0.1839706152677536],[30,0.15651802718639374],[40,0.13687944412231445],[50,0.12169092148542404]],"device":"NVIDIA GeForce RTX 4060 Laptop GPU","seconds":12.155},"positive_edges":350155,"validation":{"solo":{"ItemCF":0.3354424390534953,"EASE":0.2868989500966911,"LightGCN":0.35160897815360054,"PrefixRidge":0.3115936506203269},"scales":[0.3320053517818451,0.012148241512477398,16.550745010375977,0.006123890168964863],"weights":{"ItemCF":0.2,"EASE":0.0,"LightGCN":0.8,"PrefixRidge":0.0},"ndcg":0.3538383840835626,"trials":56},"reference":"LightGCN","metrics":{"Popular":{"ndcg":0.3472447965230596,"recall":0.05734542215985442,"hit":0.8097886540600667,"coverage":0.005294117647058823,"ild":0.7823031469416342},"ItemCF":{"ndcg":0.3814869539133601,"recall":0.06614360972272361,"hit":0.8220244716351501,"coverage":0.08588235294117647,"ild":0.7128911214302389},"EASE":{"ndcg":0.3333079692813265,"recall":0.05913286249143864,"hit":0.8431590656284761,"coverage":0.1797058823529412,"ild":0.7528106479274443},"LightGCN":{"ndcg":0.39558593293069755,"recall":0.0690754429757817,"hit":0.8476084538375973,"coverage":0.047058823529411764,"ild":0.7595696864829234},"PrefixRidge":{"ndcg":0.33390095017906213,"recall":0.060955085445108644,"hit":0.8487208008898777,"coverage":0.11735294117647059,"ild":0.782316291077878},"Blend":{"ndcg":0.40051287166381,"recall":0.07029893545414102,"hit":0.8509454949944383,"coverage":0.05176470588235294,"ild":0.7486262808176045},"INT8":{"ndcg":0.40132069586572705,"recall":0.07064085742186386,"hit":0.8498331479421579,"coverage":0.05176470588235294,"ild":0.7490239301752093},"MMR":{"ndcg":0.3967453622882455,"recall":0.06889035285052271,"hit":0.8542825361512792,"coverage":0.05,"ild":0.7800458475319432},"Explore":{"ndcg":0.38633752635224333,"recall":0.0707018119024116,"hit":0.8342602892102335,"coverage":0.1773529411764706,"ild":0.7247781681782424}},"paired":{"Popular":{"mean":0.05407589934266739,"ci":[0.04370754941217026,0.0640169913436339],"wins":498,"losses":256},"ItemCF":{"mean":0.01983374195236698,"ci":[0.012295793386107808,0.027337728006103332],"wins":437,"losses":304},"EASE":{"mean":0.06801272658440058,"ci":[0.056202553734398114,0.08051103783913474],"wins":522,"losses":281},"LightGCN":{"mean":0.005734762935029541,"ci":[0.0025476852498470515,0.008958911117097065],"wins":337,"losses":295},"PrefixRidge":{"mean":0.06741974568666487,"ci":[0.0552011289789173,0.07941521627386626],"wins":522,"losses":279},"Blend":{"mean":0.0008078242019170851,"ci":[-2.468105431626268e-05,0.0016728831995903746],"wins":91,"losses":77}},"segments":{"1-19":{"count":214,"ndcg":{"Popular":0.11127537504703382,"ItemCF":0.14090522875618797,"EASE":0.13162288683629556,"LightGCN":0.14674887576532547,"PrefixRidge":0.13346115581391904,"Blend":0.15044269192398885,"INT8":0.1511022307208592,"MMR":0.14878378551699625,"Explore":0.14998448414837218}},"20-99":{"count":444,"ndcg":{"Popular":0.3143501303051566,"ItemCF":0.3462424259077446,"EASE":0.3075401190941127,"LightGCN":0.36977409570658226,"PrefixRidge":0.3019832273937429,"Blend":0.37238210006315836,"INT8":0.37304650146199986,"MMR":0.36709906231638173,"Explore":0.36788437394215345}},"100+":{"count":241,"ndcg":{"Popular":0.6173804313638002,"ItemCF":0.6600473672665887,"EASE":0.559870347399001,"LightGCN":0.6640987377476967,"PrefixRidge":0.570687609560068,"Blend":0.6743928760414493,"INT8":0.6755966039829744,"MMR":0.6715450909876433,"Explore":0.6302078612141038}}},"exploration":{"selected":{"alpha":0.6,"ndcg":0.3400389666136965,"coverage":0.19852941176470587},"floor":0.33628456705083526,"sweep":[{"alpha":0.0,"ndcg":0.35398375479035293,"coverage":0.05411764705882353},{"alpha":0.04,"ndcg":0.35379643314583437,"coverage":0.057058823529411766},{"alpha":0.08,"ndcg":0.35354916086080346,"coverage":0.06088235294117647},{"alpha":0.12,"ndcg":0.3537829992637355,"coverage":0.06588235294117648},{"alpha":0.16,"ndcg":0.3532006690888175,"coverage":0.07235294117647059},{"alpha":0.2,"ndcg":0.3537897931945269,"coverage":0.07911764705882353},{"alpha":0.24,"ndcg":0.3541877236036966,"coverage":0.08764705882352941},{"alpha":0.28,"ndcg":0.35403307510614757,"coverage":0.09705882352941177},{"alpha":0.32,"ndcg":0.3534298874141815,"coverage":0.10882352941176471},{"alpha":0.36,"ndcg":0.3529372392622019,"coverage":0.12294117647058823},{"alpha":0.4,"ndcg":0.35183333553214996,"coverage":0.1361764705882353},{"alpha":0.44,"ndcg":0.3511303168907981,"coverage":0.1511764705882353},{"alpha":0.48,"ndcg":0.34927531725312844,"coverage":0.16323529411764706},{"alpha":0.52,"ndcg":0.347965453825645,"coverage":0.17676470588235293},{"alpha":0.56,"ndcg":0.34497192234024593,"coverage":0.1864705882352941},{"alpha":0.6,"ndcg":0.3400389666136965,"coverage":0.19852941176470587},{"alpha":0.64,"ndcg":0.3361565402412434,"coverage":0.20941176470588235},{"alpha":0.68,"ndcg":0.32853163407774183,"coverage":0.21764705882352942},{"alpha":0.72,"ndcg":0.32167002855655213,"coverage":0.22852941176470587},{"alpha":0.76,"ndcg":0.31108374249526743,"coverage":0.22911764705882354},{"alpha":0.8,"ndcg":0.2992485541882387,"coverage":0.2273529411764706},{"alpha":0.84,"ndcg":0.2860933346502497,"coverage":0.2164705882352941},{"alpha":0.88,"ndcg":0.2744279281994932,"coverage":0.20588235294117646},{"alpha":0.92,"ndcg":0.25950981550204716,"coverage":0.1976470588235294},{"alpha":0.96,"ndcg":0.241585888418044,"coverage":0.18764705882352942},{"alpha":1.0,"ndcg":0.22267377931928029,"coverage":0.17588235294117646}]},"compression":{"fp32":46253600,"int8":11587200,"optional_penalty":13600,"overlap":0.9911012235817576},"reused_graph":true,"run_seconds":14.64},"repeats":[{"seed":42,"weights":{"ItemCF":0.2,"EASE":0.0,"LightGCN":0.8,"PrefixRidge":0.0},"validation":0.3538383840835626,"graph":0.39558593293069755,"int8":0.40132069586572705,"paired":{"mean":0.005734762935029541,"ci":[0.0025476852498470515,0.008958911117097065],"wins":337,"losses":295}},{"seed":7,"weights":{"ItemCF":0.2,"EASE":0.0,"LightGCN":0.8,"PrefixRidge":0.0},"validation":0.35628171129229264,"graph":0.39530576169893183,"int8":0.39928562501774073,"paired":{"mean":0.003979863318808938,"ci":[0.000835704713458955,0.007011496912746878],"wins":351,"losses":291}},{"seed":2026,"weights":{"ItemCF":0.2,"EASE":0.0,"LightGCN":0.8,"PrefixRidge":0.0},"validation":0.35616074293274763,"graph":0.3967626859610194,"int8":0.40054860164127454,"paired":{"mean":0.0037859156802551542,"ci":[0.0005108938419637046,0.007069463974868475],"wins":357,"losses":296}}]};
+"use strict";
+const $=id=>document.getElementById(id);
+const safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const cn={};
+const genre={Action:"动作",Adventure:"冒险",Animation:"动画","Children's":"家庭",Comedy:"喜剧",Crime:"犯罪",Documentary:"纪录片",Drama:"剧情",Fantasy:"奇幻","Film-Noir":"黑色电影",Horror:"恐怖",Musical:"歌舞",Mystery:"悬疑",Romance:"爱情","Sci-Fi":"科幻",Thriller:"惊悚",War:"战争",Western:"西部"};
+const decode=(s,type)=>new type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const W=decode(db.codes,Int8Array), scale=decode(db.scale,Float32Array), bias=decode(db.bias,Float32Array);
+const movies=db.films.map(([id,title,tags,n],i)=>({id,i,title,tags,n,name:cn[id]||title.replace(/ \(\d{4}\)$/,""),sub:cn[id]?title:"#"+id+" · "+title.slice(-6)}));
+const N=movies.length, byID=id=>movies.find(m=>m.id===id).i;
+const presets={"科幻冒险":[8001,8002,8003,8004,8005],"悬疑犯罪":[8009,8010,8011,8012,8013],"温情喜剧":[8017,8018,8019,8020,8021]};
+let profile=presets["科幻冒险"].map(byID), hidden=new Set(), mode=0;
+function art(id){
+ const colors=[["#133846","#75b0a8","#ffb44d"],["#e97148","#632e31","#ffdf9e"],["#354061","#b7b8ea","#fc8e68"],["#eeb453","#a74a34","#fef4c8"],["#23645e","#97d2b8","#ffc894"],["#253f69","#739fcc","#fff1ca"],["#8c3751","#ec8867","#fbcf89"]];
+ const [a,b,c]=colors[id%colors.length], x=12+id%28,y=17+id%25;
+ const shape=[ '<path d="M0 55L16 22L40 59L60 31V80H0Z"/>','<path d="M0 62Q22 17 60 46V80H0Z"/>','<path d="M0 60H9V32H19V54H29V43H43V18H53V56H60V80H0Z"/>','<path d="M0 60L60 29V80H0Z"/>'][id%4];
+ return '<svg aria-hidden="true" viewBox="0 0 60 80"><rect width="60" height="80" fill="'+a+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(10+id%12)+'" fill="'+c+'"/><g fill="'+b+'">'+shape+'</g><path d="M0 70L60 52V80H0Z" fill="'+a+'"/><path d="M7 72H32M7 75H21" stroke="'+c+'"/></svg>';
+}
+function similarity(a,b){
+ const hits=a.tags.filter(g=>b.tags.includes(g)).length;
+ return hits/(a.tags.length+b.tags.length-hits);
+}
+const correction=decode(db.penalty,Float32Array);
+function recommend(seeds,blocked,mode){
+ const mmr=mode===1;
+ const skip=new Set([...blocked,...seeds]);
+ const scores=Float32Array.from(bias);
+ for(const j of seeds)for(let i=0;i<N;i++)scores[i]+=W[j*N+i]*scale[j];
+ if(!seeds.length)for(const m of movies)scores[m.i]=m.n;
+ if(mode===2&&seeds.length)for(let i=0;i<N;i++)scores[i]-=correction[i]*(seeds.length/5);
+ const ranks=movies.filter(m=>!skip.has(m.i)).sort((a,b)=>scores[b.i]-scores[a.i]||a.i-b.i).slice(0,100);
+ const chosen=[],penalties=ranks.map(()=>0);
+ if(mmr){
+  while(chosen.length<Math.min(10,ranks.length)){
+   let best=-1,max=-Infinity;
+   ranks.forEach((m,i)=>{const s=1/(1+i/10)-.25*penalties[i];if(s>max){max=s;best=i;}});
+   chosen.push(ranks[best]);
+   ranks.forEach((m,i)=>penalties[i]=Math.max(penalties[i],similarity(m,ranks[best])));
+   penalties[best]=Infinity;
+  }
+ }
+ return (mmr?chosen:ranks.slice(0,10)).map(m=>({...m,score:scores[m.i],pos:ranks.indexOf(m)+1}));
+}
+function label(m){return '<div><strong title="'+safe(m.title)+'">'+safe(m.name)+'</strong><p>'+safe(m.sub)+'</p></div>';}
+function detail(m){
+ if(!profile.length)return '模拟记录中共有 '+m.n+' 位虚构观众喜欢这部电影。';
+ const terms=profile.map(j=>[movies[j].name,W[j*N+m.i]*scale[j]]).sort((a,b)=>b[1]-a[1]);
+ const max=Math.max(...terms.map(t=>Math.abs(t[1])),1e-8);
+ return '<b>匹配分 '+m.score.toFixed(3)+' · 原始排名 '+m.pos+'</b><p>每行是已选电影的加分或减分，另有偏置 '+bias[m.i].toFixed(3)+'。分数只用于排序。'+(mode===2?'热度修正 '+(-correction[m.i]*profile.length/5).toFixed(3)+' 已计入匹配分。':mode===1?'多样模式还会对类型重复的电影降权。':'')+'</p>'+terms.map(([name,v])=>'<div class="why"><span>'+safe(name)+'</span><i class="'+(v<0?'neg':'')+'" style="width:'+Math.abs(36*v/max)+'%"></i>'+(v>0?'+':'')+v.toFixed(3)+'</div>').join('');
+}
+function render(){
+ $('presets').innerHTML=Object.entries(presets).map(([p,ids])=>'<button data-preset="'+p+'" class="'+(String(ids.map(byID))===String(profile)?'on':'')+'">'+p+'</button>').join("");
+ $('count').textContent=profile.length+" / 5";
+ $('shelf').innerHTML=profile.map(i=>'<div class="pick">'+art(movies[i].id)+label(movies[i])+'<button aria-label="移除 '+safe(movies[i].name)+'" data-remove="'+i+'">×</button></div>').join("");
+ $('headline').textContent=profile.length?'为你推荐':'热门电影';
+ $('diverse').classList.toggle('on',mode===1);
+ $('explore').classList.toggle('on',mode===2);
+ $('explore').disabled=!profile.length;
+ $('match').classList.toggle('on',!mode);
+ $('context').textContent=(mode===2?'降低热门电影的排序优势':mode===1?'从前 100 部中平衡类型差异':profile.length?'按你的偏好实时排序':'按模拟喜欢人数排序')+' · '+(N-hidden.size-profile.length).toLocaleString('en-US')+' 部候选';
+ $('restore').textContent=hidden.size?'撤销隐藏 ('+hidden.size+')':'';
+ $('rank').innerHTML=recommend(profile,hidden,mode).map((m,r)=>'<div class="entry" data-id="'+m.id+'"><div class="film"><b>'+String(r+1).padStart(2,'0')+'</b>'+art(m.id)+
+ '<div><strong title="'+safe(m.title)+'">'+safe(m.name)+'</strong><p>'+safe(m.sub)+'</p><small>'+m.tags.map(g=>genre[g]||g).join(' · ')+'</small></div>'+
+ '<div class="actions"><button data-why="'+m.i+'" aria-expanded="false">为什么</button><button title="隐藏此片" aria-label="隐藏此片" data-hide="'+m.i+'">−</button></div></div><div class="detail" id="d'+m.i+'" hidden>'+detail(m)+'</div></div>').join('');
+ $('choices').innerHTML='';$('query').value='';
+}
+$('query').oninput=()=>{
+ const q=$('query').value.toLowerCase().trim();
+ const found=movies.filter(m=>!profile.includes(m.i)&&(String(m.id)===q||(m.name+' '+m.title).toLowerCase().includes(q))).sort((a,b)=>Number(String(b.id)===q)-Number(String(a.id)===q)||b.n-a.n).slice(0,12);
+ $('choices').innerHTML=!q?'':found.map(m=>'<button data-add="'+m.i+'">'+safe(m.name)+' · '+m.id+(profile.length===5?' · 替换末项':'')+'</button>').join('')||'没有匹配，请试试英文片名。';
+};
+$('query').onkeydown=e=>{if(e.key==='Escape')$('choices').innerHTML='';if(e.key==='Enter')$('choices').querySelector('button')?.click();};
+document.addEventListener('click',e=>{
+ if(!e.target.closest('.search'))$('choices').innerHTML='';
+ const el=e.target.closest('button');if(!el)return;
+ const d=el.dataset;
+ if(el.id==='home'||el.id==='lab'){
+  const lab=el.id==='lab'; $('cinema').hidden=lab;$('bench').hidden=!lab;
+  $('lab').classList.toggle('on',lab);$('home').classList.toggle('on',!lab);return;
+ }
+ if(d.why){let box=$('d'+d.why);box.hidden=!box.hidden;el.setAttribute("aria-expanded",String(!box.hidden));el.textContent=box.hidden?'为什么':'收起';return;}
+ if(d.preset){profile=presets[d.preset].map(byID);hidden.clear();}
+ if(d.remove)profile=profile.filter(i=>i!==+d.remove);
+ if(d.add){if(profile.length===5)profile.pop();profile.push(+d.add);hidden.delete(+d.add);}
+ if(d.hide)hidden.add(+d.hide);
+ if(el.id==='clear'){profile=[];hidden.clear();mode=0;}
+ if(el.id==='restore')hidden.clear();
+ if(['match','diverse','explore'].includes(el.id))mode=['match','diverse','explore'].indexOf(el.id);
+ if(!profile.length&&mode===2)mode=0;
+ render();
+});
+
+function report(){
+ const s=db.stats,a=s.metrics.INT8,b=s.metrics[s.reference],p=s.paired[s.reference],v=s.validation;
+ const num=x=>x.toFixed(4),pct=x=>(x*100).toFixed(2)+'%';
+ const text={Popular:'热门榜',ItemCF:'ItemCF',EASE:'EASE',LightGCN:'LightGCN · 新用户',PrefixRidge:'前缀回归',Blend:'融合 FP32',INT8:'融合 INT8',MMR:'INT8 + 多样重排',Explore:'INT8 + 热度修正'};
+ const intro='<div><span class="eyebrow">02 / MOVIELENS 1M · 独立实验</span><h1>五部电影，能读懂多少偏好？</h1><p>在 '+s.test.evaluated+' 位新用户上，用前五部高分影片预测之后的高分记录。按时间划分数据，用户不跨组。评分至少为 4 星才算喜欢，截至第五部时已评分的电影都退出候选，测试不采样负例。</p><p>验证集从 '+v.trials+' 个组合中选出 '+Object.entries(v.weights).filter(x=>x[1]).map(([k,w])=>w*100+'% '+k).join(' + ')+'。每路分数先除以验证集标准差。下表来自真实数据的独立实验。放映室使用模拟数据和 ItemCF，未加载实验模型。</p></div>';
+ const table='<div><h2>全片库评估 · Top 10</h2><table><tr><th>方案</th><th>NDCG ↑</th><th>召回率 ↑</th><th>命中率 ↑</th><th>片库覆盖率 ↑</th><th>类型差异 ↑</th></tr>'+Object.entries(s.metrics).map(([k,x])=>'<tr class="'+(k==='INT8'?'best':'')+'"><td>'+text[k]+'</td><td><div class="bar"><i style="width:'+x.ndcg*240+'px"></i>'+num(x.ndcg)+'</div></td><td>'+pct(x.recall)+'</td><td>'+pct(x.hit)+'</td><td>'+pct(x.coverage)+'</td><td>'+num(x.ild)+'</td></tr>').join("")+'</table><p>NDCG 对靠前的命中奖励更多。命中率统计至少命中一次的用户占比，召回率统计每位用户找回的目标比例。片库覆盖率衡量所有人的推荐合起来覆盖多少部电影，类型差异衡量单份片单的多样性。</p></div>';
+ const evidence='<div><h2>提升是否稳定？</h2><p>相对验证集最强单模型 '+s.reference+'，部署版 NDCG@10 从 '+num(b.ndcg)+' 变为 '+num(a.ndcg)+'，相对变化 '+pct(a.ndcg/b.ndcg-1)+'。对同一批用户做 5,000 次配对重采样，绝对差值的 95% 区间为 ['+p.ci.map(num).join(', ')+']。其中 '+p.wins+' 人提升，'+p.losses+' 人下降，余下持平。</p>'+
+ (db.repeats.length?'<table><tr><th>随机种子</th><th>LightGCN</th><th>融合 INT8</th><th>差值</th></tr>'+db.repeats.map(r=>'<tr><td>'+r.seed+'</td><td>'+num(r.graph)+'</td><td>'+num(r.int8)+'</td><td>'+num(r.paired.mean)+'</td></tr>').join('')+'</table>':'')+'</div>';
+ $('bench').innerHTML=intro+table+evidence+'<div><h2>部署与取舍</h2><p>预计算每一对电影的贡献，再按行量化。参数从 '+(s.compression.fp32/1e6).toFixed(2)+' MB 缩至 '+(s.compression.int8/1e6).toFixed(2)+' MB，前十名集合平均重合 '+pct(s.compression.overlap)+'。片库扩大时，矩阵存储随电影数量平方增长。</p><p>选择“更多样”会用 MMR 贪心重排。它让片单类型更丰富，同时可能降低排序相关性。“探冷门”按训练集热度修正打分，片库覆盖率从 '+pct(a.coverage)+' 增至 '+pct(s.metrics.Explore.coverage)+'，NDCG@10 变为 '+num(s.metrics.Explore.ndcg)+'。这是首轮实验后增加的探索性分析。</p><p>历史电影数据只能反映当时的评分习惯。较少后续好评的用户更难命中，离线结果无法推断真实点击率。</p></div>';
+}
+render();report();
+</script></html>

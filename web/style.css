@@ -1,0 +1,87 @@
+*{box-sizing:border-box}
+:root{--ink:#162c34;--soft:#607276;--paper:#faf9f5;--line:#e4e6df;--hot:#c24223;--green:#14665f}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,nav{width:min(1136px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+nav,nav strong,nav div,.line,#presets,.switch,.film,.pick,.why,.bar{display:flex;align-items:center}
+nav,.line{justify-content:space-between}
+nav{height:74px;position:relative}
+nav strong{font-size:24px;letter-spacing:-1px;gap:10px}
+nav i{display:grid;place-items:center;font-size:17px;font-style:normal;color:white;background:#ee5b34;border-radius:10px;width:34px;height:34px;transform:rotate(-7deg)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:hover,summary:hover{color:var(--hot)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3eac9c}
+nav div{position:absolute;left:50%;transform:translateX(-50%);gap:32px;height:100%}
+nav button{height:100%;color:var(--soft);border-bottom:3px solid transparent}
+nav .on{border-color:#ee5b34;color:var(--ink);font-weight:bold}
+nav small{color:var(--green);background:#edf6f1;border-radius:20px;padding:6px 13px;font-size:12px}
+.hero{background:#142d37;position:relative;overflow:hidden;color:white;margin:26px 0 24px;border-radius:20px}
+.hero div{padding:34px 4%;position:relative}
+.hero svg{position:absolute;right:0;top:0;height:100%}
+.hero span,.eyebrow{color:#ffb184;font:600 12px monospace;letter-spacing:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.6vw,44px);margin:6px 0;letter-spacing:1px}
+.hero p{color:#d0dcde;font-size:16px}
+.grid{display:grid;grid-template-columns:34% 1fr;gap:22px;align-items:start}
+aside,article,#bench>div{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+aside{position:sticky;top:14px}
+h2{font-size:20px}
+h2 small{font-size:14px;color:var(--hot);margin-left:4px}
+#clear,#restore{color:var(--soft);font-size:13px}
+#presets{gap:7px;margin:17px 0 14px;flex-wrap:wrap}
+#presets button{border:1px solid #dce1dc;border-radius:30px;padding:6px 13px;font-size:13px}
+#presets .on{color:var(--green);border-color:#93c6b8;background:#edfaf3}
+.search{position:relative;margin-bottom:10px}
+input{display:block;width:100%;padding:11px 14px;border:1px solid #dce1dc;background:#f8f9f6;border-radius:10px;font-size:14px}
+#choices:not(:empty){position:absolute;top:100%;box-shadow:0 12px 34px #102a3430;border:1px solid var(--line);background:#fff;width:100%;max-height:270px;overflow:auto;border-radius:10px;z-index:2;padding:8px;font-size:14px}
+#choices button{display:block;width:100%;text-align:left;padding:8px}
+#choices button:hover{background:var(--paper)}
+.pick,.film{gap:14px;padding:14px 0;border-bottom:1px solid #edf0eb}
+.pick{padding:10px 0;gap:12px}
+.pick>div,.film>div{flex:1;min-width:0}
+.pick>button,.actions button{width:30px;height:30px;border-radius:50%;font-size:20px;color:var(--soft);line-height:1;background:#f5f6f3}
+.pick>button:hover,.actions button:hover{background:#ffeee7;color:var(--hot)}
+small,.muted,.note,.film p,.pick p,.why,footer{color:var(--soft);font-size:13px}
+.pick strong,.pick p,.film p,.film strong,.why span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick svg,.film svg{width:34px;height:45px;flex-shrink:0;border-radius:5px}
+.film svg{width:55px;height:72px;border-radius:7px}
+.muted{margin-top:17px;line-height:1.85}
+.switch{background:#f1f3ef;border-radius:10px;padding:4px}
+.switch button{padding:5px 14px;color:var(--soft);font-size:13px;border-radius:7px}
+.switch .on{color:#fff;background:#1d4248}
+.note{padding:12px 0 15px;gap:8px;border-bottom:1px solid var(--line)}
+.film b{font:600 18px monospace;color:#859492}
+.entry:nth-child(-n+3) b{color:#d44a25}
+.film strong{font-size:17px}
+.film p{margin:2px 0}
+.film small{font-size:12px;color:var(--green)}
+.film .actions{display:flex;align-items:center;gap:12px;flex:none;font-size:13px}
+.actions button:first-child{border-radius:8px;width:auto;padding:0 11px;font-size:13px;color:var(--green);background:#edf6f2}
+.detail{background:#f7f8f4;padding:16px;border-radius:10px;font-size:13px}
+.why{margin-top:8px;gap:10px}
+.why span{width:33%}
+.why i,.bar i{height:7px;background:#2c897b;border-radius:12px;display:block}
+.why i.neg{background:#ee5b34}
+#bench{margin-top:26px}
+#bench>div{margin-bottom:16px;overflow:auto}
+#bench p{line-height:1.85;max-width:880px;margin:8px 0;color:var(--soft)}
+#bench h1{font-size:30px}
+#bench h2{margin-bottom:14px}
+.eyebrow{color:var(--hot)}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:12px;text-align:right}
+td:first-child,th:first-child{text-align:left}
+tr.best{background:#e9f6ef;color:#135f51;font-weight:bold}
+.bar{gap:12px;justify-content:flex-end}
+.bar i{background:#79adab}
+.best i{background:#167b65}
+footer{text-align:center;padding:38px 0}
+[hidden]{display:none!important}
+@media(max-width:980px){.hero svg{right:-115px}.grid{grid-template-columns:36% 1fr;gap:12px}aside,article{padding:16px}.film{gap:9px}#presets button{padding:5px 8px}}
+@media(max-width:780px){nav{height:59px}nav small{display:none}nav div{position:static;transform:none;gap:14px}nav button{font-size:13px}nav strong{font-size:19px;gap:6px}nav i{width:26px;height:26px;font-size:13px}
+.hero{margin:15px 0}.hero div{padding:23px 18px}.hero svg{right:-108px;height:60%;top:0;opacity:.65}.hero p{font-size:13px}.hero span{font-size:10px}.hero h1{font-size:26px}
+.grid{display:block}aside{position:static;margin-bottom:16px}.pick{padding:6px 0}.pick svg{height:34px;width:26px}.pick p{display:none}.film b{font-size:13px}.film svg{height:52px;width:40px}.film strong{font-size:15px}.film .actions{gap:4px;flex-direction:column}.actions button:first-child{font-size:12px;padding:0 6px}.switch button{padding:5px 9px}h2{font-size:17px}.note{font-size:12px}.film p{font-size:12px}.bar i{display:none}#bench>div{padding:16px}.muted{font-size:12px}}
+@media(max-width:450px){.hero svg{right:-122px;height:52%}#presets{gap:5px}.film{gap:7px}.film small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+
+button:disabled{opacity:.4;cursor:default}@media(max-width:420px){.switch button{padding:5px 7px;font-size:12px}}

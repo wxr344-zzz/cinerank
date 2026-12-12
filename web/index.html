@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CineRank · 私人放映室</title><style>/*STYLE*/</style>
+<header><nav><strong><i>▶</i> CineRank</strong><div><button id="home" class="on">私人放映室</button><button id="lab">实验报告</button></div><small>● 本地离线运行</small></nav></header>
+<main>
+<section id="cinema">
+<div class="hero">
+<svg viewBox="0 0 580 200" aria-hidden="true">
+<defs><pattern id="holes" width="21" height="12" patternUnits="userSpaceOnUse"><rect x="5" y="2" width="11" height="7" rx="1" fill="#ffedb8"/></pattern><pattern id="film" width="112" height="86" patternUnits="userSpaceOnUse"><rect x="4" y="1" width="104" height="84" rx="4" fill="#203b43"/><circle cx="63" cy="41" r="32" fill="#ffbc5a"/><path d="M4 64L37 26L70 64L91 43L108 69V85H4Z" fill="#41978e"/><path d="M4 74L46 52L70 63L108 43V85H4Z" fill="#102331"/></pattern></defs>
+<g stroke="#b8dacf" fill="none" opacity=".45" transform="rotate(-19 309 103)"><ellipse cx="309" cy="103" rx="275" ry="83"/><ellipse cx="309" cy="103" rx="237" ry="64"/><ellipse cx="309" cy="103" rx="204" ry="43"/></g>
+<circle cx="291" cy="99" r="88" fill="#ff633c"/><circle cx="291" cy="99" r="62" stroke="#ffad71" fill="none"/>
+<g transform="translate(120 156) rotate(-19)"><rect y="-19" width="530" height="123" fill="#0b1820"/><rect y="-14" width="530" height="12" fill="url(#holes)"/><rect y="88" width="530" height="12" fill="url(#holes)"/><rect width="530" height="86" fill="url(#film)"/></g>
+<path fill="#ffedae" d="M119 43l5 17 17 5-17 5-5 17-5-17-17-5 17-5zm363 97 4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/><circle cx="78" cy="133" r="4" fill="#68cdbc"/></svg>
+<div><span>01 &nbsp; / &nbsp; MOVIELENS 1M</span><h1>今晚，看点什么？</h1><p>选出 5 部你喜欢的电影，生成一份属于你的片单。</p></div>
+</div>
+<div class="grid">
+<aside><div class="line"><h2>我的偏好 <small id="count"></small></h2><button id="clear">清空</button></div>
+<div id="presets"></div>
+<div class="search"><input id="query" autocomplete="off" placeholder="搜索中英文片名或影片编号" aria-label="搜索电影"><div id="choices"></div></div>
+<div id="shelf"></div>
+<p class="muted">可选 1–5 部电影，满 5 部时搜索添加会替换末项。未选择时显示热门榜。中文别名覆盖部分影片。</p>
+</aside>
+<article><div class="line"><h2 id="headline"></h2><div class="switch"><button class="on" id="match">最匹配</button><button id="diverse">更多样</button><button id="explore">探冷门</button></div></div>
+<div class="line note"><span id="context" aria-live="polite"></span><button id="restore"></button></div>
+<div id="rank"></div></article>
+</div>
+</section>
+<section id="bench" hidden></section>
+<footer>CineRank &nbsp; / &nbsp; MovieLens 1M · GroupLens &nbsp; · &nbsp; 研究演示，数据与内嵌模型仅供本地使用。封面为程序生成的抽象图案。</footer>
+</main>
+<script>const db=/*DATA*/;
+/*APP*/</script></html>

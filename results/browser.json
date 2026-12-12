@@ -1,0 +1,9 @@
+{
+  "n": 200,
+  "median_ms": 1.5,
+  "p95_ms": 2.300000011920929,
+  "browser": "158.0.4370.61",
+  "checks": 2697,
+  "mismatch": 0,
+  "external_requests": 0
+}
